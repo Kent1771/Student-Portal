@@ -1,0 +1,64 @@
+{% extends 'app/base.html' %}
+{% load static %}
+
+{% block title %}Login - CvSU Portal{% endblock %}
+
+{% block body_content %}
+<div class="header-bar">Student Information System</div>
+
+<header class="site-top">
+  <div class="brand container">
+    <div class="logo-mark">🎓</div>
+    <div>
+      <h1>Cavite State University</h1>
+      <p>Bacoor Campus - Student Portal</p>
+    </div>
+  </div>
+</header>
+
+<main class="container" style="max-width: 450px; margin: 40px auto;">
+  <div class="card">
+    <h2 style="margin: 0 0 10px; color: #008a3a;">Welcome Back!</h2>
+    <p style="margin: 0 0 25px; color: #666;">Login to access your student portal</p>
+
+    {% if messages %}
+    <div style="margin-bottom: 20px;">
+      {% for message in messages %}
+      <div style="padding: 12px; background: #fee; border-left: 4px solid #c00; border-radius: 4px; margin-bottom: 10px; color: #c00;">
+        {{ message }}
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <form method="POST" style="display: flex; flex-direction: column; gap: 15px;">
+      {% csrf_token %}
+
+      <div>
+        <label style="display: block; margin-bottom: 5px; font-weight: 600; color: #333;">Username</label>
+        <input type="text" name="username" required
+               style="width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 16px;">
+      </div>
+
+      <div>
+        <label style="display: block; margin-bottom: 5px; font-weight: 600; color: #333;">Password</label>
+        <input type="password" name="password" required
+               style="width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 16px;">
+      </div>
+
+      <button type="submit" class="btn" style="width: 100%; margin: 10px 0 0;">
+        Login
+      </button>
+    </form>
+
+    <p style="text-align: center; margin: 20px 0 0; color: #666;">
+      Don't have an account?
+      <a href="{% url 'register' %}" style="color: #008a3a; font-weight: 600; text-decoration: none;">Register here</a>
+    </p>
+  </div>
+
+  <div class="footer" style="margin-top: 30px;">
+    © 2025 Cavite State University - Bacoor Campus
+  </div>
+</main>
+{% endblock %}

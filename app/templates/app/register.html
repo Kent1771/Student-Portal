@@ -1,0 +1,88 @@
+{% extends 'app/base.html' %}
+{% load static %}
+
+{% block title %}Register - CvSU Portal{% endblock %}
+
+{% block body_content %}
+<div class="header-bar">Student Registration</div>
+
+<header class="site-top">
+  <div class="brand container">
+    <div class="logo-mark">🎓</div>
+    <div>
+      <h1>Cavite State University</h1>
+      <p>Bacoor Campus - Student Portal</p>
+    </div>
+  </div>
+</header>
+
+<main class="container" style="max-width: 500px; margin: 40px auto;">
+  <div class="card">
+    <h2 style="margin: 0 0 10px; color: #008a3a;">Create Student Account</h2>
+    <p style="margin: 0 0 25px; color: #666;">Register to access your student portal</p>
+
+    {% if messages %}
+    <div style="margin-bottom: 20px;">
+      {% for message in messages %}
+      <div style="padding: 12px; background: {% if message.tags == 'error' %}#fee; border-left: 4px solid #c00{% else %}#efe; border-left: 4px solid #0a0{% endif %}; border-radius: 4px; margin-bottom: 10px;">
+        {{ message }}
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <form method="POST" style="display: flex; flex-direction: column; gap: 15px;">
+      {% csrf_token %}
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+        <div>
+          <label style="display: block; margin-bottom: 5px; font-weight: 600; color: #333;">First Name</label>
+          <input type="text" name="first_name" required
+                 style="width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 16px;">
+        </div>
+        <div>
+          <label style="display: block; margin-bottom: 5px; font-weight: 600; color: #333;">Last Name</label>
+          <input type="text" name="last_name" required
+                 style="width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 16px;">
+        </div>
+      </div>
+
+      <div>
+          <label style="display: block; margin-bottom: 5px; font-weight: 600; color: #333;">Username</label>
+          <input type="text" name="username" required
+         style="width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 16px;">
+      </div>
+      <div>
+        <label style="display: block; margin-bottom: 5px; font-weight: 600; color: #333;">Email</label>
+        <input type="email" name="email" required
+               style="width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 16px;">
+      </div>
+
+      <div>
+        <label style="display: block; margin-bottom: 5px; font-weight: 600; color: #333;">Password</label>
+        <input type="password" name="password" required
+               style="width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 16px;">
+      </div>
+
+      <div>
+        <label style="display: block; margin-bottom: 5px; font-weight: 600; color: #333;">Confirm Password</label>
+        <input type="password" name="password2" required
+               style="width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 16px;">
+      </div>
+
+      <button type="submit" class="btn" style="width: 100%; margin: 10px 0 0;">
+        Create Account
+      </button>
+    </form>
+
+    <p style="text-align: center; margin: 20px 0 0; color: #666;">
+      Already have an account?
+      <a href="{% url 'login' %}" style="color: #008a3a; font-weight: 600; text-decoration: none;">Login here</a>
+    </p>
+  </div>
+
+  <div class="footer" style="margin-top: 30px;">
+    © 2025 Cavite State University - Bacoor Campus
+  </div>
+</main>
+{% endblock %}

@@ -1,0 +1,131 @@
+{% extends 'app/base.html' %}
+{% load static %}
+
+{% block title %}Admin Dashboard - All Students{% endblock %}
+
+{% block body_content %}
+<div class="header-bar">Admin Dashboard</div>
+
+<header class="site-top">
+  <div class="brand container">
+    <div class="logo-mark">👨‍💼</div>
+    <div style="flex: 1;">
+      <h1>Administrator Dashboard</h1>
+      <p>Manage All Students</p>
+    </div>
+    <a href="{% url 'logout' %}" style="background: rgba(255,255,255,0.2); padding: 10px 20px; border-radius: 8px; color: white; text-decoration: none; font-weight: 600;">
+      Logout
+    </a>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- Welcome Card -->
+  <div class="card welcome-card">
+    <h2>Welcome, {{ request.user.first_name }} {{ request.user.last_name }}!</h2>
+    <p>Administrator Access - View and manage all student records</p>
+  </div>
+
+  <!-- Statistics Row -->
+  <div class="summary-row">
+    <div class="card summary-card" style="background: linear-gradient(135deg, #e8f5e9, #c8e6c9);">
+      <div class="label">Total Students</div>
+      <h3 style="color: #388e3c;">{{ total_students }}</h3>
+    </div>
+    <div class="card summary-card" style="background: linear-gradient(135deg, #e8f5e9, #c8e6c9);">
+      <div class="label">Total Courses</div>
+      <h3 style="color: #388e3c;">{{ total_courses }}</h3>
+    </div>
+    <div class="card summary-card" style="background: linear-gradient(135deg, #e8f5e9, #c8e6c9);">
+      <div class="label">Active Programs</div>
+      <h3 style="color: #388e3c;">{{ active_programs }}</h3>
+    </div>
+  </div>
+
+  <!-- Search Bar -->
+  <div class="card">
+    <div class="section-title">🔍 Search Students</div>
+    <form method="GET" action="{% url 'admin_dashboard' %}" style="margin-top: 15px;">
+      <div style="display: flex; gap: 10px;">
+        <input
+          type="text"
+          name="q"
+          value="{{ query }}"
+          placeholder="Search by name, student ID, email, or program..."
+          style="flex: 1; padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 16px;"
+        >
+        <button type="submit" class="btn" style="width: auto; margin: 0;">Search</button>
+        {% if query %}
+        <a href="{% url 'admin_dashboard' %}" class="btn secondary" style="width: auto; margin: 0; text-decoration: none;">Clear</a>
+        {% endif %}
+      </div>
+    </form>
+  </div>
+
+  <!-- All Students List -->
+  <div class="card">
+    <div class="section-title">📚 All Students {% if query %}(Search Results){% endif %}</div>
+    <div style="height: 15px;"></div>
+
+    {% if students %}
+    <div style="overflow-x: auto;">
+      <table style="width: 100%; border-collapse: collapse;">
+        <thead>
+          <tr style="background: #f8fffe; border-bottom: 2px solid #008a3a;">
+            <th style="padding: 12px; text-align: left; font-weight: 700; color: #008a3a; font-size: 13px;">Student ID</th>
+            <th style="padding: 12px; text-align: left; font-weight: 700; color: #008a3a; font-size: 13px;">Name</th>
+            <th style="padding: 12px; text-align: left; font-weight: 700; color: #008a3a; font-size: 13px;">Email</th>
+            <th style="padding: 12px; text-align: left; font-weight: 700; color: #008a3a; font-size: 13px;">Program</th>
+            <th style="padding: 12px; text-align: center; font-weight: 700; color: #008a3a; font-size: 13px;">Year</th>
+            <th style="padding: 12px; text-align: center; font-weight: 700; color: #008a3a; font-size: 13px;">GPA</th>
+            <th style="padding: 12px; text-align: center; font-weight: 700; color: #008a3a; font-size: 13px;">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for student in students %}
+          <tr style="border-bottom: 1px solid #eee; {% cycle 'background: #fafafa;' '' %}">
+            <td style="padding: 12px; font-weight: 600; color: #008a3a;">{{ student.student_id }}</td>
+            <td style="padding: 12px; color: #333;">{{ student.user.first_name }} {{ student.user.last_name }}</td>
+            <td style="padding: 12px; color: #666;">{{ student.user.email }}</td>
+            <td style="padding: 12px; color: #555;">{{ student.program }}</td>
+            <td style="padding: 12px; text-align: center; font-weight: 600;">{{ student.year_level }}</td>
+            <td style="padding: 12px; text-align: center; font-weight: 700; color: #008a3a;">{{ student.gpa }}</td>
+            <td style="padding: 12px; text-align: center;">
+              <a href="{% url 'admin_student_detail' student_id=student.id %}"
+                 style="background: #008a3a; color: white; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 13px; font-weight: 600; display: inline-block;">
+                View Details
+              </a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <p style="text-align: center; padding: 40px; color: #666;">
+      {% if query %}
+        No students found matching "{{ query }}"
+      {% else %}
+        No students registered yet
+      {% endif %}
+    </p>
+    {% endif %}
+  </div>
+
+  <div class="footer">
+    © 2025 Cavite State University - Bacoor Campus
+  </div>
+</main>
+
+<style>
+  @media (max-width: 768px) {
+    table {
+      font-size: 12px;
+    }
+    th, td {
+      padding: 8px !important;
+    }
+  }
+</style>
+{% endblock %}
